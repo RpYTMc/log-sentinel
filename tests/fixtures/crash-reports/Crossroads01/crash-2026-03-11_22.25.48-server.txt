@@ -1,0 +1,220 @@
+---- Minecraft Crash Report ----
+// Daisy, daisy...
+
+Time: 2026-03-11 22:25:48
+Description: Exception in server tick loop
+
+java.lang.IllegalStateException: Failed to initialize server
+	at knot//net.minecraft.server.MinecraftServer.method_29741(MinecraftServer.java:793)
+	at knot//net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:301)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- System Details --
+Details:
+	Minecraft Version: 1.21.11
+	Minecraft Version ID: 1.21.11
+	Operating System: Windows 10 (amd64) version 10.0
+	Java Version: 25.0.2, Oracle Corporation
+	Java VM Version: Java HotSpot(TM) 64-Bit Server VM (mixed mode, sharing), Oracle Corporation
+	Memory: 584143104 bytes (557 MiB) / 2885681152 bytes (2752 MiB) up to 10737418240 bytes (10240 MiB)
+	CPUs: 8
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz
+	Identifier: Intel64 Family 6 Model 158 Stepping 9
+	Microarchitecture: Kaby Lake
+	Frequency (GHz): 2.81
+	Number of physical packages: 1
+	Number of physical CPUs: 4
+	Number of logical CPUs: 8
+	Graphics card #0 name: NVIDIA GeForce GTX 1060 with Max-Q Design
+	Graphics card #0 vendor: NVIDIA
+	Graphics card #0 VRAM (MiB): 6144.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 32.0.15.8228
+	Graphics card #1 name: Intel(R) HD Graphics 630
+	Graphics card #1 vendor: Intel Corporation
+	Graphics card #1 VRAM (MiB): 1024.00
+	Graphics card #1 deviceId: VideoController2
+	Graphics card #1 versionInfo: 31.0.101.2111
+	Memory slot #0 capacity (MiB): 8192.00
+	Memory slot #0 clockSpeed (GHz): 2.40
+	Memory slot #0 type: DDR4
+	Memory slot #1 capacity (MiB): 8192.00
+	Memory slot #1 clockSpeed (GHz): 2.40
+	Memory slot #1 type: DDR4
+	Virtual memory max (MiB): 18708.07
+	Virtual memory used (MiB): 9142.19
+	Swap memory total (MiB): 2432.00
+	Swap memory used (MiB): 36.69
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 893177.13, total: 953241.31
+	Space in storage for workdir (MiB): available: 893177.13, total: 953241.31
+	JVM Flags: 2 total; -Xmx10240M -Xms256M
+	Debug Flags: 0 total; 
+	Fabric Mods: 
+		alternate-current: Alternate Current 1.9.0
+		architectury: Architectury 19.0.1
+		banhammer: BanHammer 0.16.1+1.21.11
+			com_mysql_mysql-connector-j: mysql-connector-j 9.5.0
+			org_postgresql_postgresql: postgresql 42.7.8
+			org_xerial_sqlite-jdbc: sqlite-jdbc 3.51.0.0
+			placeholder-api: Placeholder API 2.8.1+1.21.10
+			sgui: sgui 1.11.0+1.21.9
+		beacon-range-extender: beacon-range-extender 1.4.0-21
+		c2me: Concurrent Chunk Management Engine 0.3.6.0.0+1.21.11
+			c2me-base: Concurrent Chunk Management Engine (Base) 0.3.6.0.0+1.21.11
+			c2me-fixes-chunkio-threading-issues: Concurrent Chunk Management Engine (Fixes/Chunk IO/Threading Issues) 0.3.6.0.0+1.21.11
+			c2me-fixes-general-threading-issues: Concurrent Chunk Management Engine (Fixes/General/Threading Issues) 0.3.6.0.0+1.21.11
+			c2me-fixes-worldgen-threading-issues: Concurrent Chunk Management Engine (Fixes/WorldGen/Threading Issues) 0.3.6.0.0+1.21.11
+			c2me-fixes-worldgen-vanilla-bugs: Concurrent Chunk Management Engine (Fixes/WorldGen/Vanilla Bugs) 0.3.6.0.0+1.21.11
+			c2me-notickvd: Concurrent Chunk Management Engine (No Tick View Distance) 0.3.6.0.0+1.21.11
+			c2me-opts-allocs: Concurrent Chunk Management Engine (Optimizations/Memory Allocations) 0.3.6.0.0+1.21.11
+			c2me-opts-chunkio: Concurrent Chunk Management Engine (Optimizations/Chunk IO) 0.3.6.0.0+1.21.11
+			c2me-opts-dfc: Concurrent Chunk Management Engine (Optimizations/Density Function Compiler) 0.3.6.0.0+1.21.11
+			c2me-opts-math: Concurrent Chunk Management Engine (Optimizations/Math) 0.3.6.0.0+1.21.11
+			c2me-opts-natives-math: Concurrent Chunk Management Engine (Optimizations/Natives Math) 0.3.6.0.0+1.21.11
+			c2me-opts-scheduling: Concurrent Chunk Management Engine (Optimizations/Scheduling) 0.3.6.0.0+1.21.11
+			c2me-opts-worldgen-general: Concurrent Chunk Management Engine (Optimizations/General WorldGen) 0.3.6.0.0+1.21.11
+			c2me-opts-worldgen-vanilla: Concurrent Chunk Management Engine (Optimizations/Vanilla WorldGen) 0.3.6.0.0+1.21.11
+			c2me-rewrites-chunk-serializer: Concurrent Chunk Management Engine (Rewrites/Chunk Serializer) 0.3.6.0.0+1.21.11
+			c2me-rewrites-chunk-system: Concurrent Chunk Management Engine (Rewrites/Chunk System) 0.3.6.0.0+1.21.11
+			c2me-rewrites-chunkio: Concurrent Chunk Management Engine (Rewrites/Chunk IO) 0.3.6.0.0+1.21.11
+			c2me-server-utils: Concurrent Chunk Management Engine (Server Utils) 0.3.6.0.0+1.21.11
+			c2me-threading-lighting: Concurrent Chunk Management Engine (Threading/Lighting) 0.3.6.0.0+1.21.11
+			com_electronwill_night-config_core: core 3.6.5
+			com_electronwill_night-config_toml: toml 3.6.5
+			com_ibm_async_asyncutil: asyncutil 0.1.0
+			io_reactivex_rxjava3_rxjava: rxjava 3.1.12
+			mixinsquared: MixinSquared 0.2.0-beta.6
+			net_objecthunter_exp4j: exp4j 0.4.8
+			org_jctools_jctools-core: jctools-core 4.0.5
+			org_reactivestreams_reactive-streams: reactive-streams 1.0.4
+		carpet: Carpet Mod 1.4.194+v251223
+		collective: Collective 8.13
+		easyauth: Easy Authentication Mod 3.4.1
+			at_favre_lib_bcrypt: bcrypt 0.10.2
+			at_favre_lib_bytes: bytes 1.6.1
+			de_mkammerer_argon2-jvm: argon2-jvm 2.12
+			de_mkammerer_argon2-jvm-nolibs: argon2-jvm-nolibs 2.12
+			net_java_dev_jna_jna: jna 5.16.0
+			org_iq80_leveldb_leveldb: leveldb 0.12
+			org_iq80_leveldb_leveldb-api: leveldb-api 0.12
+			server_translations_api: Server Translations API 2.5.2+1.21.9-pre3
+		economical_villager_trading: Economical Villager Trading 1.7.0
+		essential_commands: Essential Commands 0.38.6-mc1.21.11
+			ec-core: Essential Commands Core 1.3.0-mc1.21.11
+			fabric-permissions-api-v0: fabric-permissions-api 0.6.1
+			org_yaml_snakeyaml: snakeyaml 2.5
+			playerabilitylib: Pal 1.15.0
+		fabric-api: Fabric API 0.141.1+1.21.11
+			fabric-api-base: Fabric API Base 1.0.5+4ebb5c083e
+			fabric-api-lookup-api-v1: Fabric API Lookup API (v1) 1.6.113+1fb1cde93e
+			fabric-biome-api-v1: Fabric Biome API (v1) 17.1.1+4fc5413f3e
+			fabric-block-api-v1: Fabric Block API (v1) 1.1.10+4ebb5c083e
+			fabric-block-view-api-v2: Fabric BlockView API (v2) 1.0.39+4ebb5c083e
+			fabric-command-api-v2: Fabric Command API (v2) 2.4.7+6b42a6003e
+			fabric-content-registries-v0: Fabric Content Registries (v0) 10.2.14+4fc5413f3e
+			fabric-convention-tags-v1: Fabric Convention Tags 2.1.55+7f945d5b3e
+			fabric-convention-tags-v2: Fabric Convention Tags (v2) 2.17.3+8ef948ba3e
+			fabric-crash-report-info-v1: Fabric Crash Report Info (v1) 0.3.23+4ebb5c083e
+			fabric-data-attachment-api-v1: Fabric Data Attachment API (v1) 1.8.46+b6ef3aec3e
+			fabric-data-generation-api-v1: Fabric Data Generation API (v1) 23.4.0+69974c4e3e
+			fabric-dimensions-v1: Fabric Dimensions API (v1) 4.0.28+4fc5413f3e
+			fabric-entity-events-v1: Fabric Entity Events (v1) 3.1.1+1d0ab4303e
+			fabric-events-interaction-v0: Fabric Events Interaction (v0) 4.1.0+3b89ecf63e
+			fabric-game-rule-api-v1: Fabric Game Rule API (v1) 2.0.3+4fc5413f3e
+			fabric-item-api-v1: Fabric Item API (v1) 11.5.20+d0c46b9e3e
+			fabric-item-group-api-v1: Fabric Item Group API (v1) 4.2.36+4fc5413f3e
+			fabric-lifecycle-events-v1: Fabric Lifecycle Events (v1) 2.6.15+4ebb5c083e
+			fabric-loot-api-v2: Fabric Loot API (v2) 3.0.73+3f89f5a53e
+			fabric-loot-api-v3: Fabric Loot API (v3) 2.0.20+78c8b4663e
+			fabric-message-api-v1: Fabric Message API (v1) 6.1.12+4ebb5c083e
+			fabric-networking-api-v1: Fabric Networking API (v1) 5.1.5+ae1e07683e
+			fabric-object-builder-api-v1: Fabric Object Builder API (v1) 21.1.39+4fc5413f3e
+			fabric-particles-v1: Fabric Particles (v1) 4.2.11+4fc5413f3e
+			fabric-recipe-api-v1: Fabric Recipe API (v1) 8.2.3+4ebb5c083e
+			fabric-registry-sync-v0: Fabric Registry Sync (v0) 6.2.5+1718722b3e
+			fabric-rendering-fluids-v1: Fabric Rendering Fluids (v1) 3.1.43+4ebb5c083e
+			fabric-resource-conditions-api-v1: Fabric Resource Conditions API (v1) 5.0.35+4fc5413f3e
+			fabric-resource-loader-v0: Fabric Resource Loader (v0) 3.3.4+4fc5413f3e
+			fabric-resource-loader-v1: Fabric Resource Loader (v1) 1.0.10+78c8b4663e
+			fabric-screen-handler-api-v1: Fabric Screen Handler API (v1) 1.3.161+4fc5413f3e
+			fabric-serialization-api-v1: Fabric Serialization API (v1) 1.0.5+4ebb5c083e
+			fabric-tag-api-v1: Fabric Tag API (v1) 1.2.20+4fc5413f3e
+			fabric-transfer-api-v1: Fabric Transfer API (v1) 6.0.24+4fc5413f3e
+			fabric-transitive-access-wideners-v1: Fabric Transitive Access Wideners (v1) 7.1.0+014c8cec3e
+		fabricloader: Fabric Loader 0.18.4
+			mixinextras: MixinExtras 0.5.0
+		ferritecore: FerriteCore 8.0.3
+		grieflogger: GriefLogger 19.0.3
+		infinitetrading: Infinite Trading 4.6
+		invrestore: InvRestore 0.1.8
+		invview: InvView 1.4.19-1.21.11+
+		itemswapper: ItemSwapper 0.8.5
+			transition: TRansition 1.0.11
+			trender: TRender 1.0.10
+		jade: Jade 21.1.1+fabric
+		java: Java HotSpot(TM) 64-Bit Server VM 25
+		krypton: Krypton 0.2.10
+			com_velocitypowered_velocity-native: velocity-native 3.4.0-SNAPSHOT
+		lithium: Lithium 0.21.2+mc1.21.11
+		luckperms: LuckPerms 5.5.24
+		maceattackassistance: MaceAttackAssistance-fabric-1.21.11 4.0.5_beta3
+		minecraft: Minecraft 1.21.11
+		mr_no_endermangrief: No Enderman Grief 1-v3.0.2-mc1.21.6+
+		mr_no_phantom: No Phantom 1.0
+		mr_osc_dp: Orbital Strike Cannon | DataPack | Mod | Plugin 1-V6.3
+		mr_uncraft_quartzblocks: Uncraft Quartz Blocks 1.0
+		nocreeperexplosion: No Creeper Explosion 1.0.0
+		noisium: Noisium 2.8.3+mc1.21.11
+		polymer-bundled: Polymer 0.15.2+1.21.11
+			polymer-autohost: Polymer (Auto Host) 0.15.2+1.21.11
+			polymer-blocks: Polymer (Textured Blocks) 0.15.2+1.21.11
+			polymer-common: Polymer (Common) 0.15.2+1.21.11
+				packet_tweaker: Packet Tweaker 0.6.0+1.21.10
+			polymer-core: Polymer (Core) 0.15.2+1.21.11
+				polymer-networking: Polymer (Networking) 0.15.2+1.21.11
+				polymer-registry-sync-manipulator: Polymer (Registry Sync Manipulator) 0.15.2+1.21.11
+			polymer-resource-pack: Polymer (Resource Pack) 0.15.2+1.21.11
+			polymer-resource-pack-extras: Polymer (Resource Pack Extras) 0.15.2+1.21.11
+			polymer-sound-patcher: Polymer (Sound Patcher) 0.15.2+1.21.11
+			polymer-virtual-entity: Polymer (Virtual Entity) 0.15.2+1.21.11
+		recipecooldown: Recipe Cooldown 1.17.1-1.0.0
+		scalablelux: ScalableLux 0.1.6+fabric.c25518a
+		servercore: ServerCore 1.5.15+1.21.11
+			space_arim_dazzleconf_dazzleconf-core: dazzleconf-core 1.3.0-M2
+			space_arim_dazzleconf_dazzleconf-ext-snakeyaml: dazzleconf-ext-snakeyaml 1.3.0-M2
+		skinrestorer: SkinRestorer 2.4.3+1.21.11-fabric
+			org_mineskin_java-client: java-client 3.0.6-SNAPSHOT
+		spark: spark 1.10.156
+		stringduperfix: String Duper Fix 1.6
+		styledchat: Styled Chat 2.11.0+1.21.11
+			player-data-api: Player Data API 0.9.0+1.21.9
+		styledplayerlist: Styled Player List 3.10.0+1.21.11
+		tt20: TT20 0.7.2
+			net_snackbag_shit_shit: shit 1.2.3
+		uilib: UI Lib 19.0.0
+		undergroundbeacons: Underground Beacons 1.0
+		universal-graves: Universal Graves 3.10.2+1.21.11
+			common-protection-api: Common Protection API 1.0.0
+			predicate-api: Predicate API 0.7.0+1.21.11
+		vanish: Vanish 1.6.6+1.21.11
+		vmp: Very Many Players 0.2.0+beta.7.227+1.21.11
+		worldedit: WorldEdit 7.4.0+7381-3decaf0
+			worldeditcui_protocol: WorldEditCUI Protocol (Fabric) 4.0.2
+		yamlconfig: YAML Config 19.0.1
+	Server Running: true
+	Active Data Packs: vanilla, collective, easyauth, economical_villager_trading, fabric-convention-tags-v2, mr_no_endermangrief (incompatible), mr_no_phantom (incompatible), mr_osc_dp (incompatible), mr_uncraft_quartzblocks (incompatible), server_translations_api, styledchat, universal-graves, vanish, file/age lock v1.0.0 (MC 1.21-1.21.11).zip, file/armor statues v2.8.21 (MC 1.21-1.21.11).zip, file/custom nether portals v2.3.18 (MC 1.21-1.21.11).zip, file/double shulker shells v1.3.15 (MC 1.21-1.21.11).zip, file/elevators v1.0.16 (MC 1.21-1.21.11).zip, file/mini blocks v1.1.5 (MC 1.21-1.21.11).zip, file/more effective tools v1.0.9 (MC 1.21-1.21.11).zip, file/more mob heads v2.18.0 (MC 1.21-1.21.11).zip, file/multiplayer sleep v2.6.15 (MC 1.21-1.21.11).zip, file/name colors v1.0.13 (MC 1.21-1.21.11).zip, file/player head drops v1.1.15 (MC 1.21-1.21.11).zip, file/redstone rotation wrench v1.1.16 (MC 1.21-1.21.11).zip, file/silence mobs v1.2.9 (MC 1.21-1.21.11).zip, file/unlock all recipes v2.0.16 (MC 1.21-1.21.11).zip, file/villager workstation highlights v1.1.15 (MC 1.21-1.21.11).zip, file/wandering trader announcements v1.0.8 (MC 1.21-1.21.11).zip, file/wandering trades v1.7.14 (MC 1.21-1.21.11).zip, file/BlazeandCave's Advancements Pack 1.20.2.zip
+	Available Data Packs: collective, easyauth, economical_villager_trading, fabric-convention-tags-v2, file/BlazeandCave's Advancements Pack 1.20.2.zip, file/age lock v1.0.0 (MC 1.21-1.21.11).zip, file/armor statues v2.8.21 (MC 1.21-1.21.11).zip, file/custom nether portals v2.3.18 (MC 1.21-1.21.11).zip, file/double shulker shells v1.3.15 (MC 1.21-1.21.11).zip, file/elevators v1.0.16 (MC 1.21-1.21.11).zip, file/mini blocks v1.1.5 (MC 1.21-1.21.11).zip, file/more effective tools v1.0.9 (MC 1.21-1.21.11).zip, file/more mob heads v2.18.0 (MC 1.21-1.21.11).zip, file/multiplayer sleep v2.6.15 (MC 1.21-1.21.11).zip, file/name colors v1.0.13 (MC 1.21-1.21.11).zip, file/player head drops v1.1.15 (MC 1.21-1.21.11).zip, file/redstone rotation wrench v1.1.16 (MC 1.21-1.21.11).zip, file/silence mobs v1.2.9 (MC 1.21-1.21.11).zip, file/unlock all recipes v2.0.16 (MC 1.21-1.21.11).zip, file/villager death messages v1.2.17 (MC 1.21-1.21.11).zip, file/villager workstation highlights v1.1.15 (MC 1.21-1.21.11).zip, file/wandering trader announcements v1.0.8 (MC 1.21-1.21.11).zip, file/wandering trades v1.7.14 (MC 1.21-1.21.11).zip, minecart_improvements, mr_no_endermangrief (incompatible), mr_no_phantom (incompatible), mr_osc_dp (incompatible), mr_uncraft_quartzblocks (incompatible), redstone_experiments, server_translations_api, styledchat, trade_rebalance, universal-graves, vanilla, vanish
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	World Seed: -447167
+	Suppressed Exceptions: ~~NONE~~
+	Is Modded: Definitely; Server brand changed to 'fabric'
+	Type: Dedicated Server (map_server.txt)

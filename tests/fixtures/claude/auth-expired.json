@@ -1,0 +1,13 @@
+{
+ "is_error": true,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs",
+ "type": "result",
+ "duration_ms": 88,
+ "total_cost_usd": 0,
+ "terminal_reason": "api_error",
+ "stop_reason": "stop_sequence",
+ "session_id": "00000000-0000-0000-0000-000000000000"
+}

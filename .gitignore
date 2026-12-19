@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+*.env
+state.db
+events.jsonl
+sentinel.log

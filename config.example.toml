@@ -1,0 +1,57 @@
+# Log Sentinel settings.
+# Copy this file to  %USERPROFILE%\.log-sentinel\config.toml  and change what you need.
+# Every line is optional: what is left out keeps the value shown here.
+# The Discord webhook address is NOT kept in this file. Set it with:
+#     python -m logsentinel set-webhook
+
+[remote]
+host = "amp-laptop"                          # the read-only SSH login (see ~/.ssh/config)
+instances_root = 'C:\AMPDatastore\Instances'
+ignore = ["ADS01", "Factorio01"]             # AMP instances that are not Minecraft servers
+max_log_mb = 64                              # a latest.log larger than this is not copied
+
+[watch]
+interval_seconds = 60          # how often the servers are checked
+loop_window_minutes = 15       # the same crash again within this time joins the same message
+aftershock_seconds = 180       # a watchdog report this soon after a crash belongs to that crash
+restart_grace_minutes = 6      # no restart after this long means "not back up"
+settle_seconds = 120           # wait this long for a crash report before reporting from the log alone
+max_report_age_days = 7        # older crash reports are never reported
+quiet_hours = ["23:00", "07:00"]   # at night: silent if it restarted by itself, loud if it did not
+max_alerts_per_check = 5
+unreachable_notice_minutes = 30    # tell me when the laptop cannot be reached for this long (0 = never)
+watch_down_hours = 12              # how long a server that stays down is still watched for a restart
+
+[explain]
+# Who explains, in this order; [] = facts only.
+#   "api"    = Claude through the Claude API, paid from an API key. This is what spends
+#              the monthly API credit of a Max, Ultra or Team plan. Passed over while
+#              no key is stored. Set up: python -m logsentinel setup-api, then set-api-key
+#   "claude" = Claude through Claude Code on the plan login (claude auth login)
+#   "ollama" = the local model
+order = ["api", "claude", "ollama"]
+api_model = "claude-sonnet-5-5"   # the full model id, as the API names it
+api_effort = "medium"             # low, medium, high, xhigh or max; "" = the model's default
+api_monthly_limit_usd = 25.0      # "api" stops for the month once it has cost about this much (0 = no limit)
+api_python = ""                   # the Python that has the anthropic package; "" = the one setup-api made
+claude_model = "sonnet"
+claude_path = ""               # empty = find claude.exe automatically
+claude_timeout = 120
+claude_daily_limit = 20        # at most this many Claude calls per day
+max_explanations_per_check = 3
+ollama_url = "http://127.0.0.1:11434"
+ollama_model = "qwen3:4b-instruct"
+ollama_timeout = 90
+
+[hook]
+# A program to run for every event (crash, recovered, down). It gets one JSON
+# object on standard input; the "speech" field is a sentence meant to be spoken.
+# Example:  on_incident = ["python", 'C:\tools\say_event.py']
+on_incident = []
+
+[names]
+# AMP instance name = the name shown in messages
+Apex01 = "Oakvale 4"
+Crossroads01 = "Oakvale 3"
+VaultHunters01 = "Vault Hunters"
+BMC401 = "Oakvale: BMC4"
